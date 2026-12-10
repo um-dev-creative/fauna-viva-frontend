@@ -10,6 +10,7 @@ import { provideTestTranslate } from '../testing/translate';
 import { LoginComponent } from './features/auth/login/login.component';
 import { RegisterComponent } from './features/auth/register/register.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
+import { AgendaService } from './features/agenda/agenda.service';
 
 const inShell = (harness: RouterTestingHarness, selector: string) =>
   harness.routeNativeElement!.querySelector(`main ${selector}`) !== null;
@@ -28,6 +29,17 @@ describe('routes', () => {
       providers: [
         provideRouter(routes),
         provideTestTranslate(),
+        {
+          provide: AgendaService,
+          useValue: {
+            calendar: () => Promise.resolve([]),
+            mine: () => Promise.resolve([]),
+            myPatients: () => Promise.resolve([]),
+            services: () => Promise.resolve([]),
+            staff: () => Promise.resolve([]),
+            rules: () => Promise.resolve(null),
+          },
+        },
         { provide: AuthService, useValue: { isAuthenticated: authenticated, user: signal({ id: 'u', username: 'luis' }) } },
         {
           provide: ClinicService,
@@ -103,6 +115,19 @@ describe('routes', () => {
     await harness.navigateByUrl('/historia');
 
     expect(TestBed.inject(Router).url).toBe('/');
+  });
+
+  it('opens the agenda, the booking and refuses nothing to a guardian (they book for their own patients)', async () => {
+    authenticated.set(true);
+    roles.set(['APODERADO']);
+    const harness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl('/agenda');
+    expect(inShell(harness, 'app-agenda')).toBeTrue();
+
+    await harness.navigateByUrl('/agenda/nueva');
+    expect(inShell(harness, 'app-cita-booking')).toBeTrue();
+    expect(TestBed.inject(Router).url).toBe('/agenda/nueva');
   });
 
   it('shows the not-found screen for any unknown path', async () => {

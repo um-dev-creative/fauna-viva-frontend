@@ -1,6 +1,7 @@
 import { Provider } from '@angular/core';
 import { TranslateLoader, TranslationObject, provideTranslateLoader, provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
+import es from '../../public/i18n/es-VE.json';
 
 /** Translations a spec can rely on, whatever the real es-VE file says. */
 export const TEST_TRANSLATIONS: TranslationObject = {
@@ -87,6 +88,8 @@ export const TEST_TRANSLATIONS: TranslationObject = {
     }
   } as TranslationObject),
   notFound: { title: 'No encontrada', back: 'Inicio' },
+  // the texts of the screens are the real ones, so a spec fails if a key is missing or misspelled
+  agenda: es.agenda as TranslationObject,
 };
 
 export const provideTestTranslate = (): Provider[] => [

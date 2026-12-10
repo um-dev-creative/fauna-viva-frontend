@@ -89,5 +89,105 @@
     "stale": "Alguien más cambió este registro. Recarga para ver la versión actual.",
     "tooMany": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
     "server": "El servicio tuvo un problema. Inténtalo de nuevo en unos minutos."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "book": "Reservar cita",
+    "loading": "Cargando…",
+    "loadError": "No pudimos cargar la agenda. Inténtalo de nuevo en unos minutos.",
+    "none": "No hay citas en este período.",
+    "noneMine": "No tienes citas próximas.",
+    "nav": {
+      "group": "Moverse en el calendario",
+      "previous": "← Anterior",
+      "today": "Hoy",
+      "next": "Siguiente →"
+    },
+    "view": {
+      "group": "Vista",
+      "day": "Día",
+      "week": "Semana"
+    },
+    "filters": {
+      "site": "Sede",
+      "professional": "Profesional",
+      "all": "Todos"
+    },
+    "estado": {
+      "SOLICITADA": "Solicitada",
+      "CONFIRMADA": "Confirmada",
+      "EN_SALA_ESPERA": "En sala de espera",
+      "EN_ATENCION": "En atención",
+      "ATENDIDA": "Atendida",
+      "CANCELADA": "Cancelada",
+      "INASISTENCIA": "No asistió"
+    },
+    "slots": {
+      "previous": "← Día anterior",
+      "next": "Día siguiente →",
+      "none": "No hay horarios libres este día.",
+      "error": "No pudimos cargar los horarios.",
+      "list": "Horarios libres"
+    },
+    "detail": {
+      "back": "← Volver a la agenda",
+      "notFound": "Esta cita no existe en tu clínica.",
+      "when": "Cuándo",
+      "service": "Servicio",
+      "professional": "Profesional",
+      "reason": "Motivo",
+      "actions": "Acciones sobre la cita",
+      "ics": "Agregar a mi calendario (.ics)",
+      "icsFailed": "No pudimos generar el archivo de calendario.",
+      "actionFailed": "No se pudo completar la acción. Inténtalo de nuevo."
+    },
+    "actions": {
+      "confirmar": "Confirmar",
+      "llegada": "Llegó el paciente",
+      "iniciar": "Iniciar atención",
+      "atender": "Terminar atención",
+      "inasistencia": "No asistió",
+      "reprogramar": "Reprogramar",
+      "cancelar": "Cancelar cita"
+    },
+    "cancel": {
+      "deadline": "La clínica permite cancelar hasta {{hours}} horas antes. Fuera de ese plazo solo recepción puede cancelar, indicando el motivo.",
+      "reason": "Motivo",
+      "confirm": "Cancelar la cita",
+      "keep": "No cancelar"
+    },
+    "reschedule": {
+      "deadline": "La clínica permite reprogramar hasta {{hours}} horas antes. Fuera de ese plazo solo recepción puede hacerlo, indicando el motivo.",
+      "confirm": "Reprogramar a este horario"
+    },
+    "history": {
+      "title": "Historial",
+      "action": {
+        "CONFIRMAR": "Confirmada",
+        "CANCELAR": "Cancelada",
+        "REPROGRAMAR": "Reprogramada",
+        "LLEGADA": "Llegó a la clínica",
+        "INICIAR_ATENCION": "Atención iniciada",
+        "ATENDER": "Atención terminada",
+        "INASISTENCIA": "No asistió"
+      }
+    },
+    "booking": {
+      "title": "Reservar cita",
+      "site": "Sede",
+      "service": "Servicio",
+      "choose": "Elige…",
+      "patient": "Paciente",
+      "change": "Cambiar",
+      "noOwnPatients": "No tienes pacientes vinculados en esta clínica.",
+      "searchPatient": "Buscar paciente por nombre",
+      "search": "Buscar",
+      "noPatients": "No hay pacientes con ese nombre.",
+      "slot": "Horario",
+      "reason": "Motivo de la consulta (opcional)",
+      "submit": "Reservar cita",
+      "incomplete": "Elige la sede, el servicio, el paciente y un horario.",
+      "failed": "No se pudo reservar. Elige otro horario o inténtalo de nuevo."
+    }
   }
 }
