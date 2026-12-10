@@ -7,7 +7,7 @@
 /                            ShellComponent  (authGuard + clinicsResolver)
   ├─ ''                      HomeComponent
   └─ /agenda, /pacientes, /urgencias, /historia, /examenes, /personal, /clinica
-                             una ruta por sección del menú (roleGuard); hoy muestran «en construcción»
+                             una ruta por sección del menú (roleGuard); `pacientes` ya tiene sus pantallas (ver `pacientes.md`), el resto muestra «en construcción»
 **                           NotFoundComponent
 ```
 

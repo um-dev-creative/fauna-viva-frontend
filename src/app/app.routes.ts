@@ -1,8 +1,15 @@
-import { Routes } from '@angular/router';
+import { Route, Routes } from '@angular/router';
 import { authGuard, guestGuard } from './core/auth/auth.guard';
 import { clinicsResolver } from './core/clinic/clinics.resolver';
 import { roleGuard } from './core/clinic/role.guard';
 import { NAV_ITEMS } from './core/nav/nav.config';
+
+/** The sections that already have their screens; the rest show «coming soon» until their task arrives. */
+const IMPLEMENTED: Record<string, Pick<Route, 'loadChildren' | 'loadComponent'>> = {
+  pacientes: {
+    loadChildren: () => import('./features/pacientes/pacientes.routes').then((m) => m.PACIENTES_ROUTES),
+  },
+};
 
 export const routes: Routes = [
   {
@@ -33,8 +40,10 @@ export const routes: Routes = [
         path: item.key,
         canActivate: [roleGuard],
         data: { roles: item.roles, section: item.key },
-        loadComponent: () =>
-          import('./features/coming-soon/coming-soon.component').then((m) => m.ComingSoonComponent),
+        ...(IMPLEMENTED[item.key] ?? {
+          loadComponent: () =>
+            import('./features/coming-soon/coming-soon.component').then((m) => m.ComingSoonComponent),
+        }),
       })),
     ],
   },

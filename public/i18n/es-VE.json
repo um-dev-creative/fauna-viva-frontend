@@ -89,5 +89,134 @@
     "stale": "Alguien más cambió este registro. Recarga para ver la versión actual.",
     "tooMany": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
     "server": "El servicio tuvo un problema. Inténtalo de nuevo en unos minutos."
+  },
+  "pacientes": {
+    "title": "Pacientes",
+    "register": "Registrar paciente",
+    "loading": "Cargando…",
+    "loadError": "No pudimos cargar los pacientes. Inténtalo de nuevo en unos minutos.",
+    "empty": "No hay pacientes con esos datos.",
+    "alertCount": "Alertas: {{n}}",
+    "search": {
+      "q": "Nombre",
+      "chip": "Chip",
+      "apoderado": "Apoderado (nombre o cédula)",
+      "estado": "Estado",
+      "anyState": "Todos",
+      "submit": "Buscar",
+      "clear": "Limpiar"
+    },
+    "columns": {
+      "nombre": "Paciente",
+      "especie": "Especie",
+      "estado": "Estado",
+      "edad": "Edad",
+      "apoderado": "Apoderado",
+      "alertas": "Alertas"
+    },
+    "estado": {
+      "ACTIVO": "Activo",
+      "PROVISIONAL": "Provisional",
+      "FALLECIDO": "Fallecido",
+      "TRASLADADO": "Trasladado"
+    },
+    "sexo": {
+      "MACHO": "Macho",
+      "HEMBRA": "Hembra",
+      "DESCONOCIDO": "No se sabe"
+    },
+    "esterilizado": {
+      "SI": "Sí",
+      "NO": "No",
+      "DESCONOCIDO": "No se sabe"
+    },
+    "mine": {
+      "empty": "Todavía no tienes pacientes vinculados."
+    },
+    "age": {
+      "months": "{{n}} meses",
+      "years": "{{n}} años",
+      "yearsMonths": "{{y}} años y {{m}} meses",
+      "estimated": "(estimada)"
+    },
+    "fields": {
+      "nombre": "Nombre",
+      "especie": "Especie",
+      "raza": "Raza",
+      "sexo": "Sexo",
+      "nacimiento": "Fecha de nacimiento",
+      "edadMeses": "Edad estimada (meses)",
+      "color": "Color",
+      "peso": "Peso",
+      "pesoKg": "Peso (kg)",
+      "esterilizado": "Esterilizado",
+      "chip": "Chip",
+      "apoderado": "Apoderado principal"
+    },
+    "detail": {
+      "back": "← Volver a pacientes",
+      "notFound": "Este paciente no existe en tu clínica.",
+      "photoAlt": "Foto de {{name}}",
+      "actions": "Acciones sobre el paciente",
+      "edit": "Corregir datos",
+      "markTransferred": "Marcar como trasladado",
+      "markDeceased": "Marcar como fallecido",
+      "confirmDeceased": "Confirmar: fallecido",
+      "cancel": "Cancelar",
+      "reactivate": "Volver a activo",
+      "uploadPhoto": "Subir foto",
+      "photoType": "La foto debe ser JPEG, PNG o WebP.",
+      "actionFailed": "No se pudo completar la acción. Inténtalo de nuevo."
+    },
+    "alerts": {
+      "title": "Alertas clínicas",
+      "none": "Este paciente no tiene alertas.",
+      "off": "apagada",
+      "switchOff": "Apagar",
+      "typeLabel": "Tipo",
+      "description": "Descripción",
+      "add": "Agregar alerta",
+      "required": "Escribe la descripción de la alerta.",
+      "type": {
+        "ALERGIA": "Alergia",
+        "CONDICION_CRONICA": "Condición crónica",
+        "AGRESIVIDAD": "Agresividad",
+        "OTRA": "Otra"
+      }
+    },
+    "guardians": {
+      "title": "Apoderados",
+      "none": "Sin apoderados vigentes.",
+      "ended": "terminado",
+      "type": {
+        "PRINCIPAL": "Principal",
+        "SECUNDARIO": "Secundario"
+      }
+    },
+    "form": {
+      "titleNew": "Registrar paciente",
+      "titleEdit": "Corregir paciente",
+      "choose": "Elige…",
+      "unknown": "No se sabe",
+      "ageHelp": "Si no conoces la fecha de nacimiento, escribe una edad estimada. Usa una de las dos.",
+      "chipHelp": "De 9 a 15 letras o números; puedes escribirlo con espacios o guiones.",
+      "changeGuardian": "Cambiar",
+      "guardianSearch": "Buscar apoderado por nombre o cédula",
+      "guardianNone": "No hay apoderados con ese dato. Regístralo primero.",
+      "submit": "Registrar paciente",
+      "save": "Guardar cambios",
+      "errors": {
+        "required": "Escribe el nombre y elige la especie.",
+        "chip": "El chip debe tener de 9 a 15 letras o números.",
+        "ageBoth": "Usa la fecha de nacimiento o la edad estimada, no las dos.",
+        "guardian": "Elige el apoderado del paciente.",
+        "failed": "No se pudo guardar. Revisa los datos e inténtalo de nuevo."
+      }
+    },
+    "duplicates": {
+      "title": "Puede que ya exista",
+      "text": "Estos pacientes se parecen al que quieres registrar. Revísalos; si de verdad es otro animal, confirma.",
+      "confirm": "Es otro animal: registrar de todos modos"
+    }
   }
 }

@@ -10,6 +10,7 @@ import { provideTestTranslate } from '../testing/translate';
 import { LoginComponent } from './features/auth/login/login.component';
 import { RegisterComponent } from './features/auth/register/register.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
+import { PacientesService } from './features/pacientes/pacientes.service';
 
 const inShell = (harness: RouterTestingHarness, selector: string) =>
   harness.routeNativeElement!.querySelector(`main ${selector}`) !== null;
@@ -28,6 +29,15 @@ describe('routes', () => {
       providers: [
         provideRouter(routes),
         provideTestTranslate(),
+        {
+          provide: PacientesService,
+          useValue: {
+            search: () => Promise.resolve([]),
+            species: () => Promise.resolve([]),
+            mine: () => Promise.resolve([]),
+            breeds: () => Promise.resolve([]),
+          },
+        },
         { provide: AuthService, useValue: { isAuthenticated: authenticated, user: signal({ id: 'u', username: 'luis' }) } },
         {
           provide: ClinicService,
@@ -102,6 +112,34 @@ describe('routes', () => {
 
     await harness.navigateByUrl('/historia');
 
+    expect(TestBed.inject(Router).url).toBe('/');
+  });
+
+  it('opens the patients screens: the list for everyone, the form only for the staff', async () => {
+    authenticated.set(true);
+    roles.set(['RECEPCION']);
+    const harness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl('/pacientes');
+    expect(inShell(harness, 'app-paciente-list')).toBeTrue();
+
+    await harness.navigateByUrl('/pacientes/nuevo');
+    expect(inShell(harness, 'app-paciente-form')).toBeTrue();
+    expect(TestBed.inject(Router).url).toBe('/pacientes/nuevo');
+  });
+
+  it('refuses the patient form to a guardian even by typing its address', async () => {
+    authenticated.set(true);
+    roles.set(['APODERADO']);
+    const harness = await RouterTestingHarness.create();
+
+    await harness.navigateByUrl('/pacientes');
+    expect(inShell(harness, 'app-paciente-list')).toBeTrue();
+
+    await harness.navigateByUrl('/pacientes/nuevo');
+    expect(TestBed.inject(Router).url).toBe('/');
+
+    await harness.navigateByUrl('/pacientes/abc/editar');
     expect(TestBed.inject(Router).url).toBe('/');
   });
 
