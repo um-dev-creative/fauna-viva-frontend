@@ -7,3 +7,4 @@ Guías por tarea, para publicar en la base de conocimientos.
 - [Crear mi cuenta](crear-mi-cuenta.md) — apoderados (B-01).
 
 Cada historia nueva agrega su guía aquí.
+- [Reservar y gestionar citas](reservar-y-gestionar-citas.md)

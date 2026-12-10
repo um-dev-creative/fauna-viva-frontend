@@ -56,3 +56,5 @@ Los avisos salen en `NotificationService` y se muestran en una región `role="st
 ## Pruebas
 
 Karma + Jasmine; cada pieza tiene su `*.spec.ts` (servicio de clínicas, guardas, resolver, interceptores, formatos, shell, rutas). Umbral global 85 %, y `scripts/check-coverage-files.mjs` falla si un archivo no aparece en el reporte.
+
+Pantallas implementadas: [agenda](agenda.md).
