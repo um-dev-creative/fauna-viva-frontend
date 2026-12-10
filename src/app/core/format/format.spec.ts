@@ -1,5 +1,5 @@
-import { formatDate, formatDateTime, formatMoney } from './format';
-import { FvDatePipe, FvDateTimePipe, FvMoneyPipe } from './format.pipes';
+import { formatCalendarDate, formatDate, formatDateTime, formatMoney } from './format';
+import { FvDatePipe, FvDateTimePipe, FvDayPipe, FvMoneyPipe } from './format.pipes';
 
 describe('formats', () => {
   // 2026-10-20T02:30:00Z is still the 19th at 22:30 in Caracas (UTC-4), whatever zone the browser is in
@@ -8,6 +8,15 @@ describe('formats', () => {
   it('shows dates and times in Venezuela\'s time zone', () => {
     expect(formatDate(instant)).toContain('19');
     expect(formatDateTime(instant)).toMatch(/22:30|10:30/);
+  });
+
+  it('shows a calendar day on that same day (a birth date is not an instant)', () => {
+    // read as an instant, 2024-03-05 would be the evening of the 4th in Caracas
+    expect(formatCalendarDate('2024-03-05')).toMatch(/^5 /);
+    expect(formatDate('2024-03-05')).toMatch(/^4 /);
+    expect(new FvDayPipe().transform('2024-12-31')).toMatch(/^31 /);
+    expect(new FvDayPipe().transform(null)).toBe('');
+    expect(new FvDayPipe().transform('')).toBe('');
   });
 
   it('accepts a Date and a timestamp as well', () => {

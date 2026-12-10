@@ -10,6 +10,17 @@ export function formatDate(value: Date | string | number): string {
   return new Intl.DateTimeFormat(LOCALE, { timeZone: TIME_ZONE, dateStyle: 'medium' }).format(asDate(value));
 }
 
+/**
+ * A calendar day (`YYYY-MM-DD`: a birth date, a holiday) has no time zone. Read as an instant it is midnight UTC, which in
+ * Caracas is the evening before, so it is built at noon UTC and shown in the same day everywhere.
+ */
+export function formatCalendarDate(value: string): string {
+  const [year, month, day] = value.split('-').map(Number);
+  return new Intl.DateTimeFormat(LOCALE, { timeZone: TIME_ZONE, dateStyle: 'medium' }).format(
+    new Date(Date.UTC(year, month - 1, day, 12)),
+  );
+}
+
 export function formatDateTime(value: Date | string | number): string {
   return new Intl.DateTimeFormat(LOCALE, { timeZone: TIME_ZONE, dateStyle: 'medium', timeStyle: 'short' }).format(asDate(value));
 }
